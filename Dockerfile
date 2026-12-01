@@ -20,6 +20,7 @@ ENV LD_PRELOAD=/usr/lib/preloadable_libiconv.so
 
 WORKDIR /usr/vpnserver
 COPY --from=builder /src/bin/vpnserver/vpnserver ./vpnserver
+COPY --from=builder /src/bin/vpnserver/hamcore.se2 ./hamcore.se2
 COPY --from=builder /src/bin/vpncmd/vpncmd ./vpncmd
 
 # 端口说明
