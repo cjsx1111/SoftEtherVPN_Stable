@@ -11,6 +11,7 @@ WORKDIR /src
 COPY . /src
 RUN pwd && ls -al
 RUN ./configure && make -j$(nproc)
+RUN ls -al bin
 
 # 运行阶段
 FROM alpine:3.19
