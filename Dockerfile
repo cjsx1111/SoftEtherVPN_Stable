@@ -16,7 +16,7 @@ RUN ls -al bin
 # 运行阶段
 FROM alpine:3.19
 
-RUN apk add --no-cache readline openssl libsodium gnu-libiconv
+RUN apk add --no-cache readline openssl libsodium gnu-libiconv tini
 ENV LD_PRELOAD=/usr/lib/preloadable_libiconv.so
 
 WORKDIR /usr/vpnserver
@@ -32,4 +32,4 @@ EXPOSE 5555/tcp 500/udp 4500/udp 1701/tcp 1194/udp
 VOLUME ["/usr/vpnserver"]
 
 # 启动
-CMD ["./vpnserver", "start", "-foreground"]
+#CMD ["./vpnserver", "start", "-foreground"]
